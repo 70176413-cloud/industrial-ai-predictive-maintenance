@@ -9,12 +9,14 @@ from schemas import FailureInput, TorqueInput
 
 app = FastAPI(title="Industrial AI API", version="1.0.0")
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://industrial-ai-predictive-maintenanc.vercel.app"
+        "https://industrial-ai-predictive-maintenanc.vercel.app",
+        "https://industrial-ai-predictive-maintenanc-five.vercel.app",
     ],
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
