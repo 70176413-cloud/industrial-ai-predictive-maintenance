@@ -1,5 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Any = any;
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 export class ApiError extends Error {
   status: number;
@@ -21,7 +22,7 @@ function detailToText(detail: Any): string {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`/api${path}`, init);
+    res = await fetch(`${API_BASE_URL}/api${path}`, init);
   } catch {
     throw new ApiError("Cannot reach the backend API. Make sure the backend is running (start.bat starts it for you).");
   }
@@ -72,7 +73,7 @@ export const api = {
   pca: () => cached("pca", () => request<Any>("/pca")),
   datasetSummary: () => cached("dss", () => request<Any>("/dataset/summary")),
   dataset: (q: string) => request<Any>(`/dataset?${q}`),
-  datasetDownloadUrl: (q: string) => `/api/dataset/download?${q}`,
+  datasetDownloadUrl: (q: string) => `${API_BASE_URL}/api/dataset/download?${q}`,
   relationship: (q: string) => request<Any>(`/relationship?${q}`),
   predictFailure: (b: unknown) => post("/predict/failure", b),
   predictFailureType: (b: unknown) => post("/predict/failure-type", b),
