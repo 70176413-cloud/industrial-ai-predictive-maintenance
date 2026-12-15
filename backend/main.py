@@ -8,8 +8,17 @@ from model_service import Filters, NotReady, service
 from schemas import FailureInput, TorqueInput
 
 app = FastAPI(title="Industrial AI API", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-                   allow_methods=["GET", "POST"], allow_headers=["*"])
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://industrial-ai-predictive-maintenanc.vercel.app"
+    ],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(NotReady)
